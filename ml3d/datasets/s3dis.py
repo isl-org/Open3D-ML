@@ -216,7 +216,7 @@ class S3DIS(BaseDataset):
                     class_name = 'clutter'
 
                 pc = pd.read_csv(file, header=None,
-                                 delim_whitespace=True).values
+                                 sep=r"\s+").values
                 labels = np.ones((pc.shape[0], 1)) * label_to_idx[class_name]
                 data_list.append(np.concatenate([pc, labels], 1))
                 bbox = [class_name] + get_min_bbox(pc)

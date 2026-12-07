@@ -74,12 +74,12 @@ def preprocess(args):
             if dataset_path != out_path:
                 pc = pd.read_csv(key,
                                  header=None,
-                                 delim_whitespace=True,
+                                 sep=r"\s+",
                                  dtype=np.float32).values
 
                 labels = pd.read_csv(key.replace(".txt", ".labels"),
                                      header=None,
-                                     delim_whitespace=True,
+                                     sep=r"\s+",
                                      dtype=np.int32).values
                 labels = np.array(labels, dtype=np.int32).reshape((-1,))
 
@@ -102,12 +102,12 @@ def preprocess(args):
         print("Splitting {} into {} parts".format(Path(key).name, parts))
         pc = pd.read_csv(key,
                          header=None,
-                         delim_whitespace=True,
+                         sep=r"\s+",
                          dtype=np.float32).values
 
         labels = pd.read_csv(key.replace(".txt", ".labels"),
                              header=None,
-                             delim_whitespace=True,
+                             sep=r"\s+",
                              dtype=np.int32).values
         labels = np.array(labels, dtype=np.int32).reshape((-1,))
 

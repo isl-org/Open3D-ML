@@ -1,4 +1,5 @@
 import numpy as np
+import pandas as pd
 import os, argparse, pickle, sys
 import open3d.core as o3c
 
@@ -52,7 +53,7 @@ class DataProcessing:
     def load_pc_semantic3d(filename):
         pc_pd = pd.read_csv(filename,
                             header=None,
-                            delim_whitespace=True,
+                            sep=r"\s+",
                             dtype=np.float16)
         pc = pc_pd.values
         return pc
@@ -61,7 +62,7 @@ class DataProcessing:
     def load_label_semantic3d(filename):
         label_pd = pd.read_csv(filename,
                                header=None,
-                               delim_whitespace=True,
+                               sep=r"\s+",
                                dtype=np.uint8)
         cloud_labels = label_pd.values
         return cloud_labels
