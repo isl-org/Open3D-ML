@@ -516,6 +516,7 @@ class ObjectDetectBatch:
                 self.bboxes.append(torch.zeros((0, 7)))
             self.bbox_objs.append(data.get('bbox_objs'))
             self.calib.append(data.get('calib'))
+            self.attr.append(batch.get('attr'))
 
     def pin_memory(self):
         for i in range(len(self.point)):
