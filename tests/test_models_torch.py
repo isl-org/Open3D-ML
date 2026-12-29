@@ -276,6 +276,18 @@ def test_kpconv_torch():
 
 
 @skip_no_pytorch_ops
+@pytest.mark.parametrize("model", ["PointPillars", "PointRCNN"])
+def test_object_detection_batch_attrs(model):
+    from ml3d.torch.dataloaders import ConcatBatcher
+
+    attrs = [{'name': '000012'}, {'name': '000003'}]
+    data = {'point': np.zeros((1, 4))}
+    samples = [{'data': data, 'attr': attr} for attr in attrs]
+    batch = ConcatBatcher('cpu', model=model).collate_fn(samples)
+    assert batch.attr == attrs
+
+
+@skip_no_pytorch_ops
 def test_pointpillars_torch():
     import open3d.ml.torch as ml3d
     from open3d.ml.utils import Config
